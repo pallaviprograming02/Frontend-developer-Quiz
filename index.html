@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontend Developer Quiz - Master Your Skills</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">💻</span>
+                <span class="logo-text">Pallavi_Frontend Developer Quiz</span>
+            </div>
+            <nav class="nav">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#topics" class="nav-link">Topics</a>
+                <a href="#about" class="nav-link">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Master Frontend Development</h1>
+                <p class="hero-subtitle">Test your knowledge with our comprehensive quiz platform</p>
+                <a href="#topics" class="btn btn-primary">Start Learning</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Topics Section -->
+    <section class="topics" id="topics">
+        <div class="container">
+            <h2 class="section-title">Choose Your Topic</h2>
+            <div class="topics-grid">
+                <!-- HTML Topic -->
+                <div class="topic-card" data-topic="html">
+                    <div class="topic-icon">📝</div>
+                    <h3 class="topic-title">HTML5</h3>
+                    <p class="topic-description">Master the structure of web pages</p>
+                    <div class="topic-stats">
+                        <span>15 Questions</span>
+                        <span>⭐ Beginner</span>
+                    </div>
+                    <button class="btn btn-secondary" onclick="startQuiz('html')">Start Quiz</button>
+                </div>
+
+                <!-- CSS Topic -->
+                <div class="topic-card" data-topic="css">
+                    <div class="topic-icon">🎨</div>
+                    <h3 class="topic-title">CSS3</h3>
+                    <p class="topic-description">Style and design beautiful layouts</p>
+                    <div class="topic-stats">
+                        <span>15 Questions</span>
+                        <span>⭐ Intermediate</span>
+                    </div>
+                    <button class="btn btn-secondary" onclick="startQuiz('css')">Start Quiz</button>
+                </div>
+
+                <!-- JavaScript Topic -->
+                <div class="topic-card" data-topic="javascript">
+                    <div class="topic-icon">⚡</div>
+                    <h3 class="topic-title">JavaScript</h3>
+                    <p class="topic-description">Add interactivity to your websites</p>
+                    <div class="topic-stats">
+                        <span>20 Questions</span>
+                        <span>⭐ Advanced</span>
+                    </div>
+                    <button class="btn btn-secondary" onclick="startQuiz('javascript')">Start Quiz</button>
+                </div>
+
+                <!-- React Topic -->
+                <div class="topic-card" data-topic="react">
+                    <div class="topic-icon">⚛️</div>
+                    <h3 class="topic-title">React.js</h3>
+                    <p class="topic-description">Build modern UI components</p>
+                    <div class="topic-stats">
+                        <span>20 Questions</span>
+                        <span>⭐ Advanced</span>
+                    </div>
+                    <button class="btn btn-secondary" onclick="startQuiz('react')">Start Quiz</button>
+                </div>
+
+                <!-- Frontend All Topic -->
+                <div class="topic-card" data-topic="frontend_all">
+                    <div class="topic-icon">🌐</div>
+                    <h3 class="topic-title">Frontend All</h3>
+                    <p class="topic-description">Full Stack Frontend Knowledge</p>
+                    <div class="topic-stats">
+                        <span>15 Questions</span>
+                        <span>⭐ Expert</span>
+                    </div>
+                    <button class="btn btn-secondary" onclick="startQuiz('frontend_all')">Start Quiz</button>
+                </div>
+
+                <!-- UI/UX Topic -->
+                <div class="topic-card" data-topic="ui_ux">
+                    <div class="topic-icon">✨</div>
+                    <h3 class="topic-title">UI/UX Design</h3>
+                    <p class="topic-description">Design Principles & User Experience</p>
+                    <div class="topic-stats">
+                        <span>15 Questions</span>
+                        <span>⭐ Intermediate</span>
+                    </div>
+                    <button class="btn btn-secondary" onclick="startQuiz('ui_ux')">Start Quiz</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Container -->
+    <div class="quiz-container" id="quizContainer">
+        <div class="quiz-box">
+            <div class="quiz-header">
+                <div class="quiz-info">
+                    <h2 class="quiz-topic" id="quizTopic"></h2>
+                    <div class="quiz-progress">
+                        <span id="currentQuestion">1</span>/<span id="totalQuestions">15</span>
+                    </div>
+                </div>
+                <button class="close-btn" onclick="closeQuiz()">✕</button>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="quiz-body">
+                <div class="question-container">
+                    <h3 class="question" id="question"></h3>
+                </div>
+
+                <div class="options-container" id="optionsContainer">
+                    <!-- Options will be inserted here -->
+                </div>
+
+                <div class="quiz-footer">
+                    <button class="btn btn-outline" id="prevBtn" onclick="previousQuestion()" disabled>Previous</button>
+                    <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>Next</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Modal -->
+    <div class="results-modal" id="resultsModal">
+        <div class="results-box">
+            <div class="results-header">
+                <h2>Quiz Completed! 🎉</h2>
+            </div>
+            <div class="results-body">
+                <div class="score-circle">
+                    <svg class="score-ring" width="200" height="200">
+                        <circle class="score-ring-circle" stroke="#e0e0e0" stroke-width="15" fill="transparent" r="85"
+                            cx="100" cy="100" />
+                        <circle class="score-ring-fill" stroke="#4CAF50" stroke-width="15" fill="transparent" r="85"
+                            cx="100" cy="100" id="scoreRing" />
+                    </svg>
+                    <div class="score-text">
+                        <span class="score-percentage" id="scorePercentage">0%</span>
+                        <span class="score-label">Score</span>
+                    </div>
+                </div>
+                <div class="results-stats">
+                    <div class="stat-item">
+                        <span class="stat-value" id="correctAnswers">0</span>
+                        <span class="stat-label">Correct</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="wrongAnswers">0</span>
+                        <span class="stat-label">Wrong</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="totalScore">0</span>
+                        <span class="stat-label">Total Questions</span>
+                    </div>
+                </div>
+                <div class="results-actions">
+                    <button class="btn btn-primary" onclick="retakeQuiz()">Retry Quiz</button>
+                    <button class="btn btn-outline" onclick="closeResults()">Back to Topics</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Created with ❤️ by Pallavi</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
